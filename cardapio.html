@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabores do Chefe - Cardápio Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #5c4033 0%, #8b7355 100%);
+            color: #f5e6d3;
+            text-align: center;
+            padding: 40px 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.1em;
+            font-style: italic;
+            color: #d4af37;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Seções */
+        .secao {
+            margin-bottom: 50px;
+        }
+
+        .secao h2 {
+            font-size: 2em;
+            color: #5c4033;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #d4af37;
+            text-align: center;
+            position: relative;
+        }
+
+        .secao h2:before {
+            content: "✦";
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -25px;
+            color: #d4af37;
+            font-size: 1.5em;
+        }
+
+        /* Grid de items */
+        .items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        /* Card do item */
+        .item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 5px solid #d4af37;
+        }
+
+        .item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .item-header {
+            background: linear-gradient(135deg, #f5e6d3 0%, #fffaf0 100%);
+            padding: 20px;
+            border-bottom: 2px solid #d4af37;
+        }
+
+        .item-nome {
+            font-size: 1.4em;
+            color: #5c4033;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .item-descricao {
+            font-size: 0.9em;
+            color: #8b7355;
+            font-style: italic;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .item-preco {
+            font-size: 1.5em;
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        .item-footer {
+            padding: 20px;
+            background-color: #fafafa;
+        }
+
+        .botao-pedir {
+            width: 100%;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #8b7355 0%, #5c4033 100%);
+            color: #f5e6d3;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .botao-pedir:hover {
+            background: linear-gradient(135deg, #5c4033 0%, #3e2723 100%);
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(92, 64, 51, 0.3);
+        }
+
+        .botao-pedir:active {
+            transform: scale(0.98);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #5c4033;
+            color: #f5e6d3;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        footer a {
+            color: #d4af37;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            header p {
+                font-size: 1em;
+            }
+
+            .secao h2 {
+                font-size: 1.5em;
+            }
+
+            .items {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .item-nome {
+                font-size: 1.2em;
+            }
+
+            .container {
+                margin: 30px auto;
+            }
+
+            .secao {
+                margin-bottom: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                font-size: 14px;
+            }
+
+            header {
+                padding: 30px 15px;
+            }
+
+            header h1 {
+                font-size: 1.6em;
+                margin-bottom: 8px;
+            }
+
+            .secao h2 {
+                font-size: 1.3em;
+                margin-bottom: 20px;
+            }
+
+            .item-nome {
+                font-size: 1.1em;
+            }
+
+            .botao-pedir {
+                padding: 10px 15px;
+                font-size: 0.9em;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>Sabores do Chefe</h1>
+        <p>Gastronomia Refinada e Ingredientes de Qualidade</p>
+    </header>
+
+    <!-- Container Principal -->
+    <div class="container">
+        <!-- Seção: Entradas -->
+        <section class="secao">
+            <h2>Entradas</h2>
+            <div class="items">
+                <!-- Item 1 -->
+                <article class="item">
+                    <div class="item-header">
+                        <div class="item-nome">Bruschettas Tricolores</div>
+                        <div class="item-descricao">Pão tostado com tomate fresco, mozzarela, manjericão e azeite premium</div>
+                        <div class="item-preco">R$ 24,90</div>
+                    </div>
+                    <div class="item-footer">
+                        <button class="botao-pedir">Pedir Agora</button>
+                    </div>
+                </article>
+
+                <!-- Item 2 -->
+                <article class="item">
+                    <div class="item-header">
+                        <div class="item-nome">Camarão ao Alho</div>
+                        <div class="item-descricao">Camarões salteados com alho, limão, azeite de oliva e salsa fresca</div>
+                        <div class="item-preco">R$ 32,50</div>
+                    </div>
+                    <div class="item-footer">
+                        <button class="botao-pedir">Pedir Agora</button>
+                    </div>
+                </article>
+
+                <!-- Item 3 -->
+                <article class="item">
+                    <div class="item-header">
+                        <div class="item-nome">Queijo Derretido com Mel</div>
+                        <div class="item-descricao">Queijo artesanal aquecido, acompanhado de mel floral e castanhas caramelizadas</div>
+                        <div class="item-preco">R$ 28,00</div>
+                    </div>
+                    <div class="item-footer">
+                        <button class="botao-pedir">Pedir Agora</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Seção: Pratos Principais -->
+        <section class="secao">
+            <h2>Pratos Principais</h2>
+            <div class="items">
+                <!-- Item 1 -->
+                <article class="item">
+                    <div class="item-header">
+                        <div class="item-nome">Salmão Grelhado Premium</div>
+                        <div class="item-descricao">Filé de salmão com manteiga de ervas, batata rústica e vegetais da estação</div>
+                        <div class="item-preco">R$ 68,90</div>
+                    </div>
+                    <div class="item-footer">
+                        <button class="botao-pedir">Pedir Agora</button>
+                    </div>
+                </article>
+
+                <!-- Item 2 -->
+                <article class="item">
+                    <div class="item-header">
+                        <div class="item-nome">Filé Mignon à Pimenta Rosa</div>
+                        <div class="item-descricao">Corte nobre com molho de pimenta rosa, trufas e acompanhamento ao molho demi-glace</div>
+                        <div class="item-preco">R$ 89,50</div>
+                    </div>
+                    <div class="item-footer">
+                        <button class="botao-pedir">Pedir Agora</button>
+                    </div>
+                </article>
+
+                <!-- Item 3 -->
+                <article class="item">
+                    <div class="item-header">
+                        <div class="item-nome">Frango ao Champagne</div>
+                        <div class="item-descricao">Peito de frango com molho de champagne, cogumelos frescos e crocante de queijo parmesão</div>
+                        <div class="item-preco">R$ 52,00</div>
+                    </div>
+                    <div class="item-footer">
+                        <button class="botao-pedir">Pedir Agora</button>
+                    </div>
+                </article>
+
+                <!-- Item 4 -->
+                <article class="item">
+                    <div class="item-header">
+                        <div class="item-nome">Ragu de Cordeiro</div>
+                        <div class="item-descricao">Cordeiro desfiado em molho ragu tradicional, acompanhado de massa fresca artesanal</div>
+                        <div class="item-preco">R$ 75,00</div>
+                    </div>
+                    <div class="item-footer">
+                        <button class="botao-pedir">Pedir Agora</button>
+                    </div>
+                </article>
+
+                <!-- Item 5 -->
+                <article class="item">
+                    <div class="item-header">
+                        <div class="item-nome">Linguado Meunière</div>
+                        <div class="item-descricao">Peixe branco delicado com manteiga noisete, limão siciliano e salsa fresca</div>
+                        <div class="item-preco">R$ 72,50</div>
+                    </div>
+                    <div class="item-footer">
+                        <button class="botao-pedir">Pedir Agora</button>
+                    </div>
+                </article>
+
+                <!-- Item 6 -->
+                <article class="item">
+                    <div class="item-header">
+                        <div class="item-nome">Risoto de Cogumelos Silvestres</div>
+                        <div class="item-descricao">Risoto cremoso com cogumelos variados, caldo de legumes e toque de vinho branco</div>
+                        <div class="item-preco">R$ 48,90</div>
+                    </div>
+                    <div class="item-footer">
+                        <button class="botao-pedir">Pedir Agora</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Seção: Sobremesas -->
+        <section class="secao">
+            <h2>Sobremesas</h2>
+            <div class="items">
+                <!-- Item 1 -->
+                <article class="item">
+                    <div class="item-header">
+                        <div class="item-nome">Tiramisú da Casa</div>
+                        <div class="item-descricao">Mascarpone cremoso, biscoito champagne, café espresso e cacau belga</div>
+                        <div class="item-preco">R$ 18,90</div>
+                    </div>
+                    <div class="item-footer">
+                        <button class="botao-pedir">Pedir Agora</button>
+                    </div>
+                </article>
+
+                <!-- Item 2 -->
+                <article class="item">
+                    <div class="item-header">
+                        <div class="item-nome">Chocolate Quente Gourmet</div>
+                        <div class="item-descricao">Chocolate belga 70%, leite quente, calda de chocolate amargo e calda de caramelo</div>
+                        <div class="item-preco">R$ 22,00</div>
+                    </div>
+                    <div class="item-footer">
+                        <button class="botao-pedir">Pedir Agora</button>
+                    </div>
+                </article>
+
+                <!-- Item 3 -->
+                <article class="item">
+                    <div class="item-header">
+                        <div class="item-nome">Pavê de Frutas Vermelhas</div>
+                        <div class="item-descricao">Biscoito delicado, creme de leite, morango, framboesa e cobertura de frutos vermelhos</div>
+                        <div class="item-preco">R$ 20,50</div>
+                    </div>
+                    <div class="item-footer">
+                        <button class="botao-pedir">Pedir Agora</button>
+                    </div>
+                </article>
+
+                <!-- Item 4 -->
+                <article class="item">
+                    <div class="item-header">
+                        <div class="item-nome">Soufflé de Baunilha</div>
+                        <div class="item-descricao">Soufflé quente e fofinho de baunilha bourbon com calda de mel e amoras</div>
+                        <div class="item-preco">R$ 24,90</div>
+                    </div>
+                    <div class="item-footer">
+                        <button class="botao-pedir">Pedir Agora</button>
+                    </div>
+                </article>
+
+                <!-- Item 5 -->
+                <article class="item">
+                    <div class="item-header">
+                        <div class="item-nome">Panna Cotta de Framboesa</div>
+                        <div class="item-descricao">Creme de leite gelado, gelatina de framboesa, calda de frutas vermelhas e hortelã</div>
+                        <div class="item-preco">R$ 19,50</div>
+                    </div>
+                    <div class="item-footer">
+                        <button class="botao-pedir">Pedir Agora</button>
+                    </div>
+                </article>
+
+                <!-- Item 6 -->
+                <article class="item">
+                    <div class="item-header">
+                        <div class="item-nome">Torta de Nozes com Calda de Caramelo</div>
+                        <div class="item-descricao">Nozes torradas, calda de caramelo caseira, servida com sorvete de baunilha</div>
+                        <div class="item-preco">R$ 23,00</div>
+                    </div>
+                    <div class="item-footer">
+                        <button class="botao-pedir">Pedir Agora</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Sabores do Chefe. Todos os direitos reservados.</p>
+        <p>Telefone: (11) 3456-7890 | Email: <a href="mailto:contato@saboresdochefe.com">contato@saboresdochefe.com</a></p>
+        <p>Horário: Segunda a Quinta 11h30 às 23h | Sexta e Sábado 11h30 à 00h | Domingo 11h30 às 22h</p>
+    </footer>
+</body>
+</html>
